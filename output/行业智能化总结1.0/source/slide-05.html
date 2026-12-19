@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=1920, initial-scale=1">
+<title>人机协同的边界定义</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#fff}
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;color:#151515;-webkit-font-smoothing:antialiased}
+.slide{position:relative;width:1920px;height:1080px;padding:50px 70px 32px;background:#fff}.top-rule{position:absolute;left:70px;right:70px;top:30px;height:4px;background:#C7000B}
+.header{height:115px;position:relative;border-bottom:1px solid #E2E2E2}h1{margin:0;width:1520px;font-size:41px;line-height:1.22;letter-spacing:-.7px;font-weight:780;color:#111}.subtitle{margin-top:11px;font-size:19px;color:#626262}.tag{position:absolute;right:0;top:2px;padding:9px 16px;border:1px solid #E6B7BA;background:#FFF7F7;color:#9C1119;font-size:16px;font-weight:700;border-radius:18px}
+.main{height:600px;margin-top:14px;border:1px solid #D7D7D7;border-radius:13px;background:#fff;overflow:hidden}
+.panel-title{height:46px;border-bottom:1px solid #E1E1E1;background:#F7F7F7;padding:11px 16px;font-size:20px;font-weight:780;display:flex;align-items:center;justify-content:space-between}.panel-title small{font-size:13px;color:#747474;font-weight:520}
+.main-body{height:554px;padding:13px 16px;display:flex;flex-direction:column}
+.axis{height:40px;display:flex;align-items:center;gap:12px;border:1px solid #E2E2E2;background:#FAFAFA;border-radius:9px;padding:0 16px;margin-bottom:11px}.axis .grp{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:720;color:#555}.axis .grp b{font-weight:800}.axis .grp .lo{color:#777}.axis .grp .hi{color:#B0000A}.axis .line{width:86px;height:3px;border-radius:2px;background:linear-gradient(90deg,#9D9D9D,#C7000B)}.axis .sep{width:1px;height:20px;background:#D9D9D9;margin:0 8px}
+.cols{flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.col{border:1px solid #D8D8D8;border-radius:12px;background:#F8F8F8;padding:15px 17px;display:flex;flex-direction:column;gap:10px}
+.col.l2{border-top:4px solid #C64B53}.col.l3{border:2px solid #C7000B;background:#FFF8F8}
+.colhead{display:flex;align-items:center;gap:10px}.lv{border-radius:8px;background:#EFEFEF;color:#666;font-size:14px;font-weight:800;padding:5px 10px}.l2 .lv{background:#F7E7E8;color:#A24048}.l3 .lv{background:#C7000B;color:#fff}.colhead b{font-size:21px;font-weight:820;color:#1A1A1A}.colhead .mode{margin-left:auto;border-radius:14px;border:1px solid #C9C9C9;color:#666;font-size:13.5px;font-weight:750;padding:5px 11px;white-space:nowrap}.l2 .mode{border-color:#DCA9AD;color:#A24048}.l3 .mode{border-color:#C7000B;background:#C7000B;color:#fff}
+.scene{display:flex;flex-wrap:wrap;gap:7px}.schip{border:1px solid #CFCFCF;background:#fff;border-radius:8px;padding:7px 12px;font-size:15px;font-weight:720;color:#333}.l3 .schip{border-color:#DCA9AD;background:#FFF5F5;color:#8A2A31}
+.crow{border:1px solid #DDD;background:#fff;border-radius:9px;padding:9px 13px;display:flex;align-items:center;gap:11px;flex:1}.clabel{flex:0 0 auto;border-radius:7px;background:#F0F0F0;color:#666;font-size:12.5px;font-weight:750;padding:4px 9px;min-width:48px;text-align:center}.crow>span:last-child{font-size:15.5px;font-weight:700;color:#2A2A2A;line-height:1.4}.l3 .crow{border-color:#E1AEB2;background:#FFFDFD}.l3 .clabel{background:#F7E7E8;color:#A24048}
+.rule{height:118px;margin-top:12px;border:2px solid #C7000B;background:#FFF8F8;border-radius:13px;display:grid;grid-template-columns:96px 1fr 620px;align-items:center;gap:10px;padding:0 22px 0 16px}
+.btn-ic{width:72px;height:72px;margin:0 auto;display:flex;align-items:center;justify-content:center}.btn-ic svg{width:64px;height:64px;fill:none;stroke:#C7000B;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.rule-main b{display:block;font-size:26px;font-weight:830;color:#8F000A;letter-spacing:-.3px}.rule-main span{display:block;margin-top:5px;font-size:14.5px;color:#8A2A31;font-weight:680}
+.rule-chips{display:flex;flex-direction:column;gap:8px}.rchip{border:1px solid #DCA9AD;background:#fff;border-radius:9px;padding:8px 13px;font-size:14.5px;font-weight:700;color:#555}.rchip b{color:#B0000A;margin-right:6px}
+.bottom{position:absolute;left:70px;right:70px;bottom:28px;height:88px;border-top:1px solid #D7D7D7;padding-top:12px;display:grid;grid-template-columns:1fr 560px;gap:26px}.verdict{border-left:6px solid #C7000B;background:#FFF8F8;padding:11px 16px;font-size:21px;font-weight:760;line-height:1.45}.verdict em{font-style:normal;color:#B0000A}.boundary{font-size:13.5px;line-height:1.55;color:#777;text-align:right;padding-top:5px}.boundary b{color:#555}.source{color:#999;font-size:10px}
+
+/* DARK_THEME_OVERRIDE */
+html,body,.slide{background:#070809;color:#F5F6F7}.header,.bottom{border-color:#2B2E32}h1{color:#FFFFFF}.subtitle{color:#B9BDC2}.tag{background:#1B1012;border-color:#713039;color:#FF9097}
+.main{background:#0B0D0F;border-color:#34373B}.panel-title{background:#151719;border-color:#34373B;color:#FFFFFF}.panel-title small{color:#AEB2B7}
+.axis{background:#141618;border-color:#34373B}.axis .grp{color:#C8CBD0}.axis .grp .lo{color:#8B9096}.axis .grp .hi{color:#FF7B84}.axis .line{background:linear-gradient(90deg,#5A5E64,#FF4D57)}.axis .sep{background:#3B3F44}
+.col{background:#111315;border-color:#35393D}.col.l2{border-top-color:#C64B53}.col.l3{background:#171012;border-color:#713039}
+.lv{background:#26292D;color:#B9BDC2}.l2 .lv{background:#281416;color:#FF9097}.l3 .lv{background:#AF000A;color:#fff}.colhead b{color:#FFFFFF}.colhead .mode{border-color:#5A5E64;color:#AEB2B7}.l2 .mode{border-color:#713039;color:#FF9097}.l3 .mode{border-color:#C7000B;background:#C7000B;color:#fff}
+.schip{background:#1A1D20;border-color:#3B3F44;color:#F2F3F4}.l3 .schip{background:#261416;border-color:#713039;color:#FFB9BE}
+.crow{background:#1A1D20;border-color:#3B3F44}.clabel{background:#26292D;color:#B9BDC2}.crow>span:last-child{color:#F2F3F4}.l3 .crow{background:#1C1113;border-color:#713039}.l3 .clabel{background:#281416;color:#FF9097}
+.rule{background:#1C1113;border-color:#C7000B}.rule-main b{color:#FF5560}.rule-main span{color:#FFD8DB}.rchip{background:#241416;border-color:#713039;color:#E8C7CA}.rchip b{color:#FF9097}
+.verdict{background:#1C1113;color:#FFFFFF}.boundary{color:#AEB2B7}.boundary b{color:#E3E5E7}
+</style>
+</head>
+<body><div class="slide"><div class="top-rule"></div>
+<header class="header"><h1>人机协同的边界由错误代价决定：最关键的按钮，必须掌握在人手上</h1><div class="subtitle">生成文稿、数据分析可放手；调度建议、工艺参数要复核；设备操作、安全与对外承诺必须人工确认——按三级错误代价定义协同边界</div><div class="tag">洞察分析｜人机协同</div></header>
+<section class="main">
+<div class="panel-title">协同边界三级划分（按错误代价）<small>划分依据不是模型能力，而是错误的业务后果</small></div>
+<div class="main-body">
+<div class="axis">
+<div class="grp"><span class="lo">错误代价</span><span class="line"></span><b class="hi">高</b></div><div class="sep"></div>
+<div class="grp"><b class="hi">AI 自主度</b><span class="line" style="background:linear-gradient(90deg,#C7000B,#9D9D9D)"></span><span class="lo">低</span></div><div class="sep"></div>
+<div class="grp"><span class="lo">人工确认度</span><span class="line"></span><b class="hi">高</b></div>
+</div>
+<div class="cols">
+<div class="col">
+<div class="colhead"><span class="lv">L1</span><b>错误无所谓</b><span class="mode">可放手</span></div>
+<div class="scene"><span class="schip">生成文稿</span><span class="schip">做数据分析</span></div>
+<div class="crow"><span class="clabel">机制</span><span>AI 主执行，人抽查结果；可批量并行</span></div><div class="crow"><span class="clabel">落点</span><span>系统开"自动执行模式"：批量直接产出，结果抽检</span></div>
+<div class="crow"><span class="clabel">为什么</span><span>可重跑、可丢弃、结果可快速检验，错误代价近零</span></div>
+</div>
+<div class="col l2">
+<div class="colhead"><span class="lv">L2</span><b>错误会返工</b><span class="mode">需复核</span></div>
+<div class="scene"><span class="schip">调度建议</span><span class="schip">工艺参数推荐</span></div>
+<div class="crow"><span class="clabel">机制</span><span>AI 出建议，人审核确认后才执行</span></div><div class="crow"><span class="clabel">落点</span><span>系统开"建议模式"：建议进工作台，由人逐条采纳</span></div>
+<div class="crow"><span class="clabel">为什么</span><span>返工有成本、影响生产节奏，但不伤人、不损设备</span></div>
+</div>
+<div class="col l3">
+<div class="colhead"><span class="lv">L3</span><b>错误要出事故</b><span class="mode">必须人工确认</span></div>
+<div class="scene"><span class="schip">设备操作</span><span class="schip">安全相关</span><span class="schip">对外承诺</span></div>
+<div class="crow"><span class="clabel">机制</span><span>AI 只辅助准备信息，执行前由人工逐项确认</span></div><div class="crow"><span class="clabel">落点</span><span>系统开"门禁模式"：执行隔离在人工确认之后，全程留痕审计</span></div>
+<div class="crow"><span class="clabel">为什么</span><span>伤人、损设备、对外担责——后果不可逆、责任不可让渡</span></div>
+</div>
+</div>
+</div>
+</section>
+<section class="rule">
+<div class="btn-ic"><svg viewBox="0 0 64 64"><circle cx="32" cy="20" r="12"/><circle cx="32" cy="20" r="4" fill="#C7000B" stroke="none"/><path d="M14 44c5-7 12-9 18-6l10 4c3 1.4 3 5-1 5.6L28 49"/><path d="M14 44l-6 6M20 56h22c8 0 14-4 16-12"/></svg></div>
+<div class="rule-main"><b>最关键的按钮，必须掌握在人的手上——而不是 AI 的手上</b><span>错误要出事故的场景：AI 可以准备、建议、预警，但确认与执行的最终控制权在人</span></div>
+<div class="rule-chips"><div class="rchip"><b>放权要有据：</b>低代价场景以验证记录为依据，逐步扩大 AI 自主</div><div class="rchip"><b>收权不可移：</b>事故级场景的人工确认权，不可下放给 AI</div></div>
+</section>
+<footer class="bottom"><div class="verdict"><em>项目判断：</em>协同边界本质是责任边界——错误代价越大，确认权越要收回到人；放权以验证为据，收权以后果为界。</div><div class="boundary"><b>边界说明：</b>三级划分为典型分级，具体边界须结合行业安全规程与监管要求划定；放权调整以验证记录为依据，事故级确认权不可下放。<br><span class="source">来源：U-04 用户观点 + 项目推导，详见 research/slide-05-evidence.md</span></div></footer>
+</div></body></html>

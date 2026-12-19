@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=1920, initial-scale=1">
+<title>产业分工与协同</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#fff}
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;color:#151515;-webkit-font-smoothing:antialiased}
+.slide{position:relative;width:1920px;height:1080px;padding:50px 70px 32px;background:#fff}.top-rule{position:absolute;left:70px;right:70px;top:30px;height:4px;background:#C7000B}
+.header{height:115px;position:relative;border-bottom:1px solid #E2E2E2}h1{margin:0;width:1520px;font-size:41px;line-height:1.22;letter-spacing:-.7px;font-weight:780;color:#111}.subtitle{margin-top:11px;font-size:19px;color:#626262}.tag{position:absolute;right:0;top:2px;padding:9px 16px;border:1px solid #E6B7BA;background:#FFF7F7;color:#9C1119;font-size:16px;font-weight:700;border-radius:18px}
+.old{height:186px;margin-top:14px;border:1px solid #D9D9D9;border-radius:13px;background:#FAFAFA;padding:12px 18px}
+.old-head{display:flex;align-items:baseline;justify-content:space-between}.old-head b{font-size:19px;font-weight:780;color:#1D1D1D}.old-head small{font-size:14px;color:#777;font-weight:600}
+.chain{margin-top:11px;display:flex;align-items:center;gap:9px}.chain-note{margin-left:auto;border:1px dashed #A9A9A9;border-radius:8px;padding:9px 13px;font-size:14px;color:#777;font-weight:640;white-space:nowrap}.cnode{border:1px solid #D7D7D7;background:#fff;border-radius:9px;padding:14px 20px;font-size:18px;font-weight:730;color:#222;white-space:nowrap}.chain i{font-style:normal;color:#868686;font-size:24px;font-weight:800}.cnode.end{border:1.5px dashed #C64B53;color:#B0000A;background:#FFF7F7}
+.old-fail{margin-top:12px;border:1px solid #E1AEB2;background:#FFF7F7;border-radius:9px;padding:11px 16px;font-size:16.5px;font-weight:680;color:#8A2A31}.old-fail b{color:#B0000A;font-weight:800}
+.new{height:540px;margin-top:12px;border:1px solid #D7D7D7;border-radius:13px;background:#fff;overflow:hidden}
+.panel-title{height:46px;border-bottom:1px solid #E1E1E1;background:#F7F7F7;padding:11px 16px;font-size:20px;font-weight:780;display:flex;align-items:center;justify-content:space-between}.panel-title small{font-size:13px;color:#747474;font-weight:520}
+.new-body{height:494px;display:grid;grid-template-columns:1fr 560px}
+.loop-side{border-right:1px solid #E4E4E4;padding:14px}
+.loop{height:100%;display:grid;grid-template-columns:1fr 44px 1fr;grid-template-rows:1fr 84px 1fr;gap:10px}
+.lcard{border:1px solid #D8D8D8;border-radius:11px;background:#F8F8F8;padding:14px 17px}.lcard.hot{border-color:#E0B5B8;background:#FFFDFD}
+.lhead{display:flex;align-items:center;gap:10px}.idx{width:26px;height:26px;border-radius:50%;background:#C7000B;color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}.lcard.hot .idx{background:#AF000A}.lhead b{font-size:21px;font-weight:800;color:#1A1A1A}.lhead .en{margin-left:auto;font-size:12px;color:#999;font-weight:700;letter-spacing:1px}
+.ldesc{margin-top:9px;font-size:15px;line-height:1.5;color:#444}.ldesc em{font-style:normal;color:#B0000A;font-weight:720}.lnote{margin-top:10px;font-size:13.5px;color:#8B9096;font-weight:640;border-top:1px dashed #C9C9C9;padding-top:8px}.lnote b{color:#666;font-weight:760}
+.hrow{grid-column:1/-1;display:flex;align-items:center;gap:10px}.varrow{font-style:normal;color:#C7000B;font-size:30px;font-weight:820;flex:0 0 auto}
+.hub{flex:1;height:100%;border:1px solid #E0B5B8;background:#FFF7F7;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 18px}.hub b{font-size:22px;font-weight:820;color:#9D1119}.hub .pill{border:1px solid #DCA9AD;background:#fff;border-radius:14px;padding:5px 12px;font-size:15px;font-weight:740;color:#991018}.hub small{font-size:14px;color:#6B6B6B;font-weight:620}
+.harrow{font-style:normal;color:#C7000B;font-size:26px;font-weight:820;text-align:center}
+.role-side{padding:13px 16px;display:flex;flex-direction:column;gap:8px}
+.role-head{font-size:15px;font-weight:780;color:#555}.role-head small{font-weight:600;color:#888;font-size:13px;margin-left:6px}
+.rcard{flex:1;border:1px solid #DDD;border-left:5px solid #C64B53;background:#FAFAFA;border-radius:10px;padding:9px 13px}.rcard b{font-size:17.5px;font-weight:800;color:#1A1A1A}.rcard .rduty{margin-top:4px;font-size:14px;line-height:1.42;color:#494949}.rcard .rduty em{font-style:normal;color:#991018;font-weight:720}
+.gov{border:1.5px dashed #C64B53;background:#FFF7F7;border-radius:10px;padding:10px 13px;font-size:14.5px;font-weight:740;color:#8A2A31}.gov b{color:#B0000A}
+.bottom{position:absolute;left:70px;right:70px;bottom:28px;height:88px;border-top:1px solid #D7D7D7;padding-top:12px;display:grid;grid-template-columns:1fr 560px;gap:26px}.verdict{border-left:6px solid #C7000B;background:#FFF8F8;padding:11px 16px;font-size:21px;font-weight:760;line-height:1.45}.verdict em{font-style:normal;color:#B0000A}.boundary{font-size:13.5px;line-height:1.55;color:#777;text-align:right;padding-top:5px}.boundary b{color:#555}.source{color:#999;font-size:10px}
+
+/* DARK_THEME_OVERRIDE */
+html,body,.slide{background:#070809;color:#F5F6F7}.header,.bottom{border-color:#2B2E32}h1{color:#FFFFFF}.subtitle{color:#B9BDC2}.tag{background:#1B1012;border-color:#713039;color:#FF9097}
+.old{background:#0D0F11;border-color:#34373B}.old-head b{color:#FFFFFF}.old-head small{color:#AEB2B7}.cnode{background:#1A1D20;border-color:#3B3F44;color:#F2F3F4}.chain i{color:#AEB2B7}.chain-note{color:#AEB2B7;border-color:#5A5E64}.cnode.end{background:#261416;border-color:#713039;color:#FF9097}.old-fail{background:#1C1113;border-color:#713039;color:#FFD8DB}.old-fail b{color:#FF9097}
+.new{background:#0B0D0F;border-color:#34373B}.panel-title{background:#151719;border-color:#34373B;color:#FFFFFF}.panel-title small{color:#AEB2B7}.loop-side{border-color:#34373B}
+.lcard{background:#111315;border-color:#35393D}.lcard.hot{background:#171012;border-color:#713039}.lhead b{color:#FFFFFF}.lhead .en{color:#7A7F85}.ldesc{color:#D0D3D6}.lnote{color:#8B9096;border-color:#3A3D41}.lnote b{color:#B9BDC2}.idx{background:#AF000A}
+.hrow .varrow{color:#FF6B75}.hub{background:#1B1012;border-color:#713039}.hub b{color:#FF9097}.hub .pill{background:#241416;border-color:#713039;color:#FFB9BE}.hub small{color:#C8CBD0}.harrow{color:#FF6B75}
+.role-head{color:#C8CBD0}.role-head small{color:#8B9096}.rcard{background:#16181B;border-color:#3A3D41}.rcard b{color:#FFFFFF}.rcard .rduty{color:#D0D3D6}.rcard .rduty em{color:#FF9AA1}.gov{background:#1B1012;border-color:#713039;color:#FFD8DB}.gov b{color:#FF9097}
+.verdict{background:#1C1113;color:#FFFFFF}.boundary{color:#AEB2B7}.boundary b{color:#E3E5E7}
+</style>
+</head>
+<body><div class="slide"><div class="top-rule"></div>
+<header class="header"><h1>行业智能化不是交付一个固定产品，产业分工与协同必须从项目制走向持续运营</h1><div class="subtitle">"客户提需求、集成商接单、演示验收、结项走人"的项目制，无法承载需要持续喂养、持续评估、持续使用与优化的智能化系统</div><div class="tag">洞察分析｜产业协同</div></header>
+<section class="old">
+<div class="old-head"><b>传统项目制交付（现状）</b><small>一次性交付视角 · 结项即关系终点</small></div>
+<div class="chain"><span class="cnode">客户提需求</span><i>→</i><span class="cnode">集成商接单</span><i>→</i><span class="cnode">交付"能演示"的系统</span><i>→</i><span class="cnode">验收</span><i>→</i><span class="cnode end">结项 · 走人</span><span class="chain-note">交付物：验收后即静止的系统</span></div>
+<div class="old-fail"><b>验收即终点：</b>喂养停止 · 评估停止 · 业务使用与优化停止 —— 系统静止，价值随业务变化衰减</div>
+</section>
+<section class="new">
+<div class="panel-title">持续运营协同（目标模式）<small>围绕"三个持续"重组产业分工 · 项目推导的典型形态</small></div>
+<div class="new-body">
+<div class="loop-side"><div class="loop">
+<div class="lcard"><div class="lhead"><span class="idx">1</span><b>持续喂养</b><span class="en">FEED</span></div><div class="ldesc">数据、知识与样本<em>持续回流注入</em>；评测集随业务演进扩容。<div class="lnote"><b>来源：</b>业务数据回流 · 标注样本 · 知识更新</div></div></div>
+<div class="harrow" style="display:flex;align-items:center;justify-content:center">→</div>
+<div class="lcard"><div class="lhead"><span class="idx">2</span><b>持续使用</b><span class="en">USE</span></div><div class="ldesc">嵌入业务流程与生产系统；<em>真实使用</em>产生反馈数据。<div class="lnote"><b>场所：</b>业务系统 · 生产流程 · 用户触点</div></div></div>
+<div class="hrow"><i class="varrow">↑</i><div class="hub"><b>三个持续</b><span class="pill">喂养 · 评估 · 使用与优化</span><small>智能化系统是持续演进的运营对象，不是一次性交付物</small></div><i class="varrow">↓</i></div>
+<div class="lcard hot"><div class="lhead"><span class="idx">4</span><b>持续优化</b><span class="en">OPTIMIZE</span></div><div class="ldesc">模型、知识、规则与流程迭代；<em>优化成果反哺业务</em>并回流数据。<div class="lnote"><b>对象：</b>模型 · 知识 · 业务规则 · 流程</div></div></div>
+<div class="harrow" style="display:flex;align-items:center;justify-content:center">←</div>
+<div class="lcard"><div class="lhead"><span class="idx">3</span><b>持续评估</b><span class="en">EVALUATE</span></div><div class="ldesc">效果、成本与风险<em>持续评测</em>；指标回归业务价值。<div class="lnote"><b>形式：</b>评测集回归 · 线上指标 · 成本与风险监测</div></div></div>
+</div></div>
+<div class="role-side">
+<div class="role-head">协同角色与分工<small>典型形态 · 按行业与合同结构调整</small></div>
+<div class="rcard"><b>业主 / 业务方</b><div class="rduty">选择场景、供给业务规则，把系统<em>嵌入生产流程</em>并提供使用反馈。</div></div>
+<div class="rcard"><b>模型与平台方</b><div class="rduty">提供模型、Agent 平台与数据基座，并按业务需要<em>持续升级能力</em>。</div></div>
+<div class="rcard"><b>集成商 / 服务方</b><div class="rduty">从一次性集成转向部署、代运维与<em>长期服务</em>，随系统共同演进。</div></div>
+<div class="rcard"><b>运营团队 · 共建</b><div class="rduty">数据回流与标注喂养、评测集维护、知识沉淀，充当系统的<em>"饲养员"</em>。</div></div>
+<div class="gov"><b>安全与治理（贯穿）：</b>数据权限 · 效果审计 · 责任归属持续监督</div>
+</div>
+</div>
+</section>
+<footer class="bottom"><div class="verdict"><em>项目判断：</em>验收不是终点而是运营起点——从"结项走人"走向持续喂养、评估与使用优化，智能化才能形成价值正循环。</div><div class="boundary"><b>边界说明：</b>新旧分工对比为项目推导的典型形态，不代表所有项目；责任划分、商务与考核机制需按行业与合同结构具体设计。<br><span class="source">来源：U-02 用户观点 + 项目推导，详见 research/slide-03-evidence.md</span></div></footer>
+</div></body></html>

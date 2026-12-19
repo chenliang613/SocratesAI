@@ -1,0 +1,111 @@
+{
+  "deck": "行业智能化总结1.0",
+  "updated": "2026-12-11",
+  "sources": [
+    {
+      "id": "U-01",
+      "type": "user-provided-viewpoint",
+      "title": "行业智能化落地的ROI第一性原理",
+      "date": "2026-12-11",
+      "use": "slide-01 core claim",
+      "boundary": "项目判断；不含外部定量证据"
+    },
+    {
+      "id": "S2-01",
+      "type": "company-official",
+      "title": "淘宝天猫AI商家工具与AI全面落地双11",
+      "date": "2024-11-12 / 2025-10-16",
+      "url": [
+        "https://www.alibabagroup.com/zh-HK/document-1792798062653997056",
+        "https://www.alibabagroup.com/zh-HK/document-1915930722120499200"
+      ],
+      "use": "slide-02 tier-1 internet case"
+    },
+    {
+      "id": "S2-02",
+      "type": "financial-institution-official",
+      "title": "基于大语言模型的科创企业普惠信贷服务",
+      "date": "2024-10-17",
+      "url": "https://www.boc.cn/custserv/bi2/bi2o/202410/t20241017_25175407.html",
+      "use": "slide-02 tier-2 finance case"
+    },
+    {
+      "id": "S2-03",
+      "type": "operator-and-industry-case",
+      "title": "基于通信大模型的自智网络与智能运维",
+      "date": "2024-11-12 / 2025-03-05",
+      "url": [
+        "https://www.huawei.com/cn/news/2025/3/glomo-adn",
+        "https://www.gsma.com/get-involved/gsma-foundry/gsma_resources/simplified-om-transport-network-troubleshooting-china-mobile-zhejiang-ztt/"
+      ],
+      "use": "slide-02 tier-2 telecom case"
+    },
+    {
+      "id": "S2-04",
+      "type": "government-casebook",
+      "title": "2025年广州市‘人工智能+’典型案例集",
+      "date": "2025",
+      "url": "https://gxj.gz.gov.cn/attachment/7/7953/7953403/10620001.pdf",
+      "use": "slide-02 industrial manufacturing and education cases"
+    },
+    {
+      "id": "S2-05",
+      "type": "government-publication",
+      "title": "北京市人工智能赋能行业发展典型案例与场景",
+      "date": "2025-07-04",
+      "url": "https://www.beijing.gov.cn/ywdt/gzdt/202507/t20250704_4141279.html",
+      "use": "slide-02 city infrastructure case"
+    },
+    {
+      "id": "S2-06",
+      "type": "government-publication",
+      "title": "广州首批‘人工智能+’典型案例",
+      "date": "2025",
+      "url": "https://www.gz.gov.cn/ysgz/xwdt/ysdt/content/post_10273192.html",
+      "use": "slide-02 transport case"
+    },
+    {
+      "id": "S2-07",
+      "type": "government-publication",
+      "title": "广州AI+电力、医疗、教育典型场景",
+      "date": "2025",
+      "url": [
+        "https://www.gz.gov.cn/szgzkfgx/sjgxcj/content/post_10391940.html",
+        "https://www.gz.gov.cn/zwfw/zxfw/kjcy/content/post_10341139.html"
+      ],
+      "use": "slide-02 power, medical and education cases"
+    },
+    {
+      "id": "S2-08",
+      "type": "ministry-case",
+      "title": "水稻全程智慧种植模式",
+      "date": "2025-05-12",
+      "url": "https://www.moa.gov.cn/ztzl/zhnyzxd/dfsj/202505/t20250512_6473863.htm",
+      "use": "slide-02 tier-4 agriculture case"
+    },
+    {
+      "id": "U-02",
+      "type": "user-provided-viewpoint",
+      "title": "项目制交付模式不满足行业智能化持续运营需要",
+      "date": "2026-12-11",
+      "use": "slide-03 core claim; new collaboration model derived by project (D3-01)",
+      "boundary": "用户观点；新协同模式为项目推导的典型形态"
+    },
+    {
+      "id": "U-03",
+      "type": "user-provided-viewpoint",
+      "title": "行业知识沉淀三步走：结构化、溯源校验、业务评测；知识库需持续运营",
+      "date": "2026-12-11",
+      "use": "slide-04 core claim and three-step visual",
+      "boundary": "用户建议路径；后果与闭环为项目推导（D4-01）"
+    },
+    {
+      "id": "U-04",
+      "type": "user-provided-viewpoint",
+      "title": "人机协同边界按错误代价三级划分；关键按钮必须掌握在人手上",
+      "date": "2026-12-11",
+      "use": "slide-05 core claim and three-tier visual",
+      "boundary": "用户观点；机制展开与放权规则为项目推导（D5-01）"
+    }
+  ]
+}

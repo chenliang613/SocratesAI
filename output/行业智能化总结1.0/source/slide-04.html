@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=1920, initial-scale=1">
+<title>行业知识如何沉淀</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#fff}
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;color:#151515;-webkit-font-smoothing:antialiased}
+.slide{position:relative;width:1920px;height:1080px;padding:50px 70px 32px;background:#fff}.top-rule{position:absolute;left:70px;right:70px;top:30px;height:4px;background:#C7000B}
+.header{height:115px;position:relative;border-bottom:1px solid #E2E2E2}h1{margin:0;width:1520px;font-size:41px;line-height:1.22;letter-spacing:-.7px;font-weight:780;color:#111}.subtitle{margin-top:11px;font-size:19px;color:#626262}.tag{position:absolute;right:0;top:2px;padding:9px 16px;border:1px solid #E6B7BA;background:#FFF7F7;color:#9C1119;font-size:16px;font-weight:700;border-radius:18px}
+.prob{height:184px;margin-top:14px;border:1px solid #D9D9D9;border-radius:13px;background:#FAFAFA;padding:12px 18px}
+.prob-head{display:flex;align-items:baseline;justify-content:space-between}.prob-head b{font-size:19px;font-weight:780;color:#1D1D1D}.prob-head small{font-size:14px;color:#777;font-weight:600}
+.prob-row{margin-top:8px;display:grid;grid-template-columns:640px 60px 1fr;align-items:center;height:118px}
+.scatter{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}.chip{border:1.5px dashed #A9A9A9;background:#fff;border-radius:8px;padding:10px 15px;font-size:16px;font-weight:700;color:#555;white-space:nowrap}.r1{transform:rotate(-1.4deg)}.r2{transform:rotate(1.1deg)}.r3{transform:rotate(-0.7deg)}.r4{transform:rotate(1.6deg)}
+.parr{font-style:normal;color:#C7000B;font-size:30px;font-weight:820;text-align:center}
+.conseq{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;height:112px}
+.ccard{border:1px solid #E1AEB2;background:#FFF7F7;border-radius:10px;padding:12px 14px}.ccard b{display:block;font-size:17.5px;font-weight:800;color:#B0000A}.ccard span{display:block;margin-top:5px;font-size:13.5px;line-height:1.42;color:#8A2A31;font-weight:650}
+.main{height:560px;margin-top:12px;border:1px solid #D7D7D7;border-radius:13px;background:#fff;overflow:hidden}
+.panel-title{height:46px;border-bottom:1px solid #E1E1E1;background:#F7F7F7;padding:11px 16px;font-size:20px;font-weight:780;display:flex;align-items:center;justify-content:space-between}.panel-title small{font-size:13px;color:#747474;font-weight:520}
+.main-body{height:514px;padding:14px;display:flex;flex-direction:column}
+.steps{height:400px;display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr}
+.step{border:1px solid #D8D8D8;border-radius:12px;background:#F8F8F8;padding:15px 17px;display:flex;flex-direction:column;gap:9px}
+.sarr{font-style:normal;color:#C7000B;font-size:30px;font-weight:820;display:flex;align-items:center;justify-content:center}
+.stephead{display:flex;align-items:center;gap:11px}.stepnum{font-size:30px;font-weight:800;color:#C7000B;letter-spacing:-1px}.stephead b{font-size:22px;font-weight:820;color:#1A1A1A}.stephead .en{margin-left:auto;font-size:12px;color:#999;font-weight:700;letter-spacing:1px}
+.sdesc{font-size:15px;line-height:1.48;color:#444}.sdesc em{font-style:normal;color:#B0000A;font-weight:720}
+.srows{flex:1;display:grid;grid-template-rows:repeat(3,1fr);gap:8px}
+.srow{border:1px solid #DDD;background:#fff;border-radius:9px;padding:7px 12px;display:flex;align-items:center;gap:11px}.slabel{flex:0 0 auto;border-radius:7px;background:#F0F0F0;color:#666;font-size:12.5px;font-weight:750;padding:4px 9px;min-width:44px;text-align:center}.srow>span:last-child{font-size:15px;font-weight:700;color:#2A2A2A}
+.skey{border-left:5px solid #C7000B;background:#FFF5F5;border-radius:8px;padding:9px 13px;font-size:15.5px;font-weight:760;color:#9D1119}
+.loop-strip{margin-top:12px;height:66px;border:1.5px dashed #C64B53;background:#FFF7F7;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 18px;font-size:16px;font-weight:720;color:#8A2A31}.loop-strip b{color:#B0000A;font-weight:800}.loop-strip small{margin-left:auto;font-size:13px;color:#999;font-weight:640}
+.bottom{position:absolute;left:70px;right:70px;bottom:28px;height:88px;border-top:1px solid #D7D7D7;padding-top:12px;display:grid;grid-template-columns:1fr 560px;gap:26px}.verdict{border-left:6px solid #C7000B;background:#FFF8F8;padding:11px 16px;font-size:21px;font-weight:760;line-height:1.45}.verdict em{font-style:normal;color:#B0000A}.boundary{font-size:13.5px;line-height:1.55;color:#777;text-align:right;padding-top:5px}.boundary b{color:#555}.source{color:#999;font-size:10px}
+
+/* DARK_THEME_OVERRIDE */
+html,body,.slide{background:#070809;color:#F5F6F7}.header,.bottom{border-color:#2B2E32}h1{color:#FFFFFF}.subtitle{color:#B9BDC2}.tag{background:#1B1012;border-color:#713039;color:#FF9097}
+.prob{background:#0D0F11;border-color:#34373B}.prob-head b{color:#FFFFFF}.prob-head small{color:#AEB2B7}.chip{background:#16181B;border-color:#5A5E64;color:#C8CBD0}.parr{color:#FF6B75}
+.ccard{background:#1C1113;border-color:#713039}.ccard b{color:#FF9097}.ccard span{color:#FFD8DB}
+.main{background:#0B0D0F;border-color:#34373B}.panel-title{background:#151719;border-color:#34373B;color:#FFFFFF}.panel-title small{color:#AEB2B7}
+.step{background:#111315;border-color:#35393D}.stepnum{color:#FF6B75}.stephead b{color:#FFFFFF}.stephead .en{color:#7A7F85}.sdesc{color:#D0D3D6}
+.srow{background:#1A1D20;border-color:#3B3F44}.slabel{background:#26292D;color:#B9BDC2}.srow>span:last-child{color:#F2F3F4}.skey{background:#261416;color:#FFB4BA}
+.loop-strip{background:#1B1012;border-color:#713039;color:#FFD8DB}.loop-strip b{color:#FF9097}.loop-strip small{color:#8B9096}
+.verdict{background:#1C1113;color:#FFFFFF}.boundary{color:#AEB2B7}.boundary b{color:#E3E5E7}
+</style>
+</head>
+<body><div class="slide"><div class="top-rule"></div>
+<header class="header"><h1>行业知识沉淀要走三步：结构化入库、逐条溯源校验、业务测试题持续验证</h1><div class="subtitle">关键知识与 know-how 散落在文档、图纸和个人经验中；建议以"结构化 → 溯源校验 → 业务评测"三步，把行业知识存进可验证、可运营的知识库</div><div class="tag">洞察分析｜行业资产</div></header>
+<section class="prob">
+<div class="prob-head"><b>现状：关键知识与 know-how（实践经验）没有被有效存储</b><small>散落在文档、图纸与个人头脑中 · 未形成可运营的资产</small></div>
+<div class="prob-row">
+<div class="scatter"><span class="chip r1">项目文档</span><span class="chip r2">设计图纸</span><span class="chip r3">工艺记录</span><span class="chip r4">老师傅经验</span><span class="chip r2">项目复盘</span><span class="chip r1">沟通记录</span></div>
+<i class="parr">→</i>
+<div class="conseq"><div class="ccard"><b>人走知识走</b><span>经验随人员流动而流失，组织不再复用</span></div><div class="ccard"><b>重复踩坑</b><span>新项目重新摸索，试错成本重复发生</span></div><div class="ccard"><b>AI 缺知识底座</b><span>智能体没有可靠的行业知识可用、可喂</span></div></div>
+</div>
+</section>
+<section class="main">
+<div class="panel-title">知识沉淀三步走（建议路径）<small>先存进来 · 再可信 · 后可验 —— 无溯源不入库</small></div>
+<div class="main-body">
+<div class="steps">
+<div class="step">
+<div class="stephead"><span class="stepnum">01</span><b>结构化</b><span class="en">STRUCTURE</span></div>
+<div class="sdesc">把非结构化的文档、图纸、记录，转换成<em>有层次、有关系</em>的结构化知识。</div>
+<div class="srows"><div class="srow"><span class="slabel">原料</span><span>非结构化文档 · 图纸 · 过程记录</span></div><div class="srow"><span class="slabel">形态</span><span>知识图谱 · 本体 · 语义映射</span></div><div class="srow"><span class="slabel">关键</span><span>有层次、有关系，而非堆放文件</span></div></div>
+<div class="skey">非结构化 → 有层次、有关系的结构化</div>
+</div>
+<div class="sarr">→</div>
+<div class="step">
+<div class="stephead"><span class="stepnum">02</span><b>溯源校验</b><span class="en">VERIFY</span></div>
+<div class="sdesc">每一条知识都要<em>追溯来源</em>，通过校验才能进入知识库。</div>
+<div class="srows"><div class="srow"><span class="slabel">溯源①</span><span>谁写的 —— 作者与责任方</span></div><div class="srow"><span class="slabel">溯源②</span><span>什么时候写的 —— 时效与版本</span></div><div class="srow"><span class="slabel">溯源③</span><span>依据是什么 —— 出处与凭据</span></div></div>
+<div class="skey">没有溯源的知识，不能进入知识库</div>
+</div>
+<div class="sarr">→</div>
+<div class="step">
+<div class="stephead"><span class="stepnum">03</span><b>业务评测</b><span class="en">EVALUATE</span></div>
+<div class="sdesc">建立<em>知识库评估体系</em>，用业务测试题不断验证知识库的准确性。</div>
+<div class="srows"><div class="srow"><span class="slabel">工具</span><span>一套业务测试题库</span></div><div class="srow"><span class="slabel">机制</span><span>定期回归 · 持续验证准确性</span></div><div class="srow"><span class="slabel">闭环</span><span>评测不通过 → 回流修正知识</span></div></div>
+<div class="skey">用业务测试题，不断验证准确性</div>
+</div>
+</div>
+<div class="loop-strip"><b>↺ 持续运营：</b>业务演进与评测反馈持续回流 —— 重新结构化 · 补充溯源 · 更新题库，知识库不是一次性建成<small>承接第3页 · 运营团队（"饲养员"）职责的展开</small></div>
+</div>
+</section>
+<footer class="bottom"><div class="verdict"><em>项目判断：</em>知识库不是一次性建成的，需要持续运营；没有有效沉淀的知识，智能化就没有可靠的知识底座。</div><div class="boundary"><b>边界说明：</b>三步走为建议路径；知识形态、溯源字段与评测题库需按行业场景裁剪；涉及具体客户数据先确认使用边界。<br><span class="source">来源：U-03 用户观点 + 项目推导，详见 research/slide-04-evidence.md</span></div></footer>
+</div></body></html>

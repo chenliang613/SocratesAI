@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, initial-scale=1">
+<title>行业智能化 ROI 第一性原理</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#fff}
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;color:#151515;-webkit-font-smoothing:antialiased}
+.slide{position:relative;width:1920px;height:1080px;padding:50px 70px 32px;background:#fff}
+.top-rule{position:absolute;left:70px;right:70px;top:30px;height:4px;background:#C7000B}
+.header{height:120px;position:relative;border-bottom:1px solid #E2E2E2}
+h1{margin:0;width:1510px;font-size:44px;line-height:1.22;letter-spacing:-.9px;font-weight:780;color:#111}
+.subtitle{margin-top:11px;font-size:21px;color:#606060;letter-spacing:.1px}
+.tag{position:absolute;right:0;top:3px;padding:10px 17px;border:1px solid #E6B7BA;background:#FFF7F7;color:#9C1119;font-size:17px;font-weight:700;border-radius:19px}
+.equation-wrap{margin-top:17px;height:334px;border:1px solid #D8D8D8;background:#FAFAFA;border-radius:14px;padding:14px 20px 17px;position:relative}
+.eq-title{height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 5px 8px;font-size:18px;font-weight:760;color:#555}
+.eq-title span:last-child{color:#A20D16;background:#FFF2F2;border:1px solid #EAC1C4;border-radius:14px;padding:5px 12px;font-size:15px}
+.equation{height:266px;display:grid;grid-template-columns:820px 78px 820px;align-items:center;gap:9px}
+.side{height:266px;border-radius:12px;background:#fff;border:1px solid #D4D4D4;padding:15px 18px;position:relative}
+.side.value{border-top:6px solid #2D7B5B;background:#FBFEFC}.side.cost{border-top:6px solid #858585}
+.side-title{height:35px;font-size:26px;font-weight:780;display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.badge{font-size:15px;font-weight:720;border-radius:13px;padding:5px 11px;background:#EAF4EF;color:#236247}.cost .badge{background:#F0F0F0;color:#555}
+.value-grid{display:grid;grid-template-columns:1fr 46px 1fr;gap:9px;height:183px}.cost-grid{display:grid;grid-template-columns:1fr 31px 1fr 31px 1.25fr;gap:7px;height:183px}
+.mini-card{border:1px solid #D7E4DD;background:#F3F9F6;border-radius:10px;padding:16px;display:flex;flex-direction:column}.cost .mini-card{border-color:#DDDDDD;background:#F7F7F7;padding:15px 13px}
+.mini-head{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:780;color:#1B1B1B;margin-bottom:10px;white-space:nowrap}
+.icon{width:37px;height:37px;border-radius:9px;background:#DDEFE6;display:flex;align-items:center;justify-content:center;color:#246649;font-size:20px;font-weight:820;flex:0 0 auto}.cost .icon{background:#E8E8E8;color:#505050}
+.mini-card p{margin:0;color:#505050;font-size:18px;line-height:1.45}.examples{margin-top:auto;color:#267252;font-size:17px;font-weight:720;padding-top:9px}.cost .examples{color:#5E5E5E;font-size:15.5px}
+.plus,.greater{display:flex;align-items:center;justify-content:center;font-weight:700}.plus{font-size:38px;color:#777}.greater{font-size:80px;color:#C7000B}
+.history{margin-top:15px;height:375px;position:relative}
+.history-title{display:flex;align-items:center;gap:14px;height:40px;margin-bottom:10px}.history-title h2{font-size:25px;margin:0;font-weight:780}.history-title .line{height:1px;background:#D8D8D8;flex:1}.history-title .mechanism{font-size:16px;color:#777}
+.history-grid{height:258px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.history-card{border:1px solid #D8D8D8;border-radius:12px;background:#fff;padding:17px 18px 14px;display:grid;grid-template-columns:94px 1fr;column-gap:16px;position:relative;overflow:hidden}
+.history-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:#C7000B}
+.hist-icon{width:88px;height:88px;border-radius:50%;background:#F5F5F5;border:1px solid #DEDEDE;display:flex;align-items:center;justify-content:center}.hist-icon svg{width:58px;height:58px;stroke:#3F3F3F;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.hist-main h3{font-size:27px;margin:2px 0 10px;font-weight:790}.era{font-size:15px;color:#777;margin-left:8px;font-weight:550}
+.hist-row{display:grid;grid-template-columns:85px 1fr;gap:8px;margin-top:7px;font-size:17px;line-height:1.35}.hist-label{color:#9A1720;font-weight:780}.hist-text{color:#444}
+.threshold{grid-column:1/-1;margin-top:13px;padding:11px 10px;background:#F7F7F7;border-top:1px solid #E0E0E0;font-size:17px;color:#272727;font-weight:700;text-align:center}
+.common{height:57px;margin-top:12px;border:1px solid #E2B4B7;background:#FFF7F7;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:21px;color:#222;font-weight:680}.common strong{color:#A40D16;margin:0 7px}
+.bottom{position:absolute;left:70px;right:70px;bottom:28px;height:91px;border-top:1px solid #D7D7D7;padding-top:12px;display:grid;grid-template-columns:1fr 525px;gap:28px;align-items:start}
+.verdict{border-left:7px solid #C7000B;padding:12px 18px;background:#FFF8F8;font-size:25px;font-weight:770;line-height:1.42;color:#1D1D1D}.verdict em{font-style:normal;color:#B0000A}.boundary{font-size:14px;line-height:1.52;color:#707070;padding-top:4px;text-align:right}.boundary b{color:#505050}
+
+/* DARK_THEME_OVERRIDE */
+html,body,.slide{background:#070809;color:#F5F6F7}
+.header,.bottom{border-color:#2B2E32} h1{color:#FFFFFF}.subtitle{color:#B9BDC2}.tag{background:#1B1012;border-color:#713039;color:#FF9097}
+.equation-wrap{background:#0D0F11;border-color:#34373B}.eq-title{color:#C8CBD0}.eq-title span:last-child{background:#241315;border-color:#713039;color:#FF8A92}
+.side{background:#111315;border-color:#35393D}.side.value{background:#0F1714}.side.cost{background:#111315}.side-title,.mini-head{color:#FFFFFF}.badge{background:#163126;color:#78D7A6}.cost .badge{background:#26292D;color:#D9DCE0}
+.mini-card{background:#13201B;border-color:#29483B}.cost .mini-card{background:#191B1E;border-color:#35393D}.mini-card p{color:#D4D7DA}.examples{color:#79D5A5}.cost .examples{color:#BFC3C7}.cost .icon{background:#2A2D31;color:#F0F1F2}.plus{color:#AEB2B6}
+.history-title h2{color:#FFFFFF}.history-title .line{background:#35383C}.history-title .mechanism{color:#AEB2B7}.history-card{background:#111315;border-color:#35393D}.hist-icon{background:#1A1C1F;border-color:#3B3E42}.hist-icon svg{stroke:#E7E9EB}.hist-main h3{color:#FFFFFF}.era{color:#AEB2B7}.hist-text{color:#D1D4D7}.threshold{background:#191B1E;border-color:#35383D;color:#F2F3F4}.common{background:#1D1113;border-color:#6C2A31;color:#F5F6F7}
+.verdict{background:#1C1113;color:#FFFFFF}.boundary{color:#AEB2B7}.boundary b{color:#E3E5E7}
+
+</style>
+</head>
+<body><div class="slide">
+<div class="top-rule"></div>
+<header class="header">
+<h1>只有跨过 ROI 阈值，行业智能化才能形成商业闭环并走向规模化产业发展</h1>
+<div class="subtitle">价值可度量、收益可兑现、成本可覆盖，才能形成持续投入与产业扩散的正循环</div>
+<div class="tag">洞察分析｜经济性原理</div>
+</header>
+
+<section class="equation-wrap">
+<div class="eq-title"><span>商业闭环公式</span><span>不能只计算 Token / 算力成本</span></div>
+<div class="equation">
+<div class="side value"><div class="side-title">总价值 <span class="badge">可衡量 · 可归因 · 可持续</span></div><div class="value-grid">
+<div class="mini-card"><div class="mini-head"><span class="icon">↗</span>效率提升价值</div><p>用更少的人、时间和资源，取得更高质量的业务结果。</p><div class="examples">人效↑　周期↓　质量↑　损耗↓</div></div>
+<div class="plus">+</div>
+<div class="mini-card"><div class="mini-head"><span class="icon">✦</span>新创造价值</div><p>形成原来做不到的新产品、新服务、新收入与新体验。</p><div class="examples">增量收入　新业务　风险降低</div></div>
+</div></div>
+<div class="greater">&gt;</div>
+<div class="side cost"><div class="side-title">全生命周期成本 <span class="badge">建设 + 运行 + 变革</span></div><div class="cost-grid">
+<div class="mini-card"><div class="mini-head"><span class="icon">M</span>模型成本</div><p>训练、调用、推理、评测与持续优化。</p><div class="examples">选型 · 调优 · 评测</div></div>
+<div class="plus">+</div>
+<div class="mini-card"><div class="mini-head"><span class="icon">D</span>部署成本</div><p>数据集成、安全治理、运维与可靠性。</p><div class="examples">集成 · 治理 · 运维</div></div>
+<div class="plus">+</div>
+<div class="mini-card"><div class="mini-head"><span class="icon">O</span>组织变革成本</div><p>流程重构、岗位调整、能力培养与权责变化。</p><div class="examples">流程 · 人员 · 权责 · 文化</div></div>
+</div></div>
+</div></section>
+
+<section class="history">
+<div class="history-title"><h2>通用技术只有跨过 ROI 阈值，才会从局部试点扩散为产业基础</h2><div class="line"></div><div class="mechanism">历史类比｜定性机制</div></div>
+<div class="history-grid">
+<article class="history-card"><div class="hist-icon"><svg viewBox="0 0 64 64"><circle cx="31" cy="34" r="15"/><circle cx="31" cy="34" r="4"/><path d="M31 19v30M16 34h30M20.5 23.5l21 21M41.5 23.5l-21 21"/><path d="M47 17h8v28M39 17h8v10M11 49h46"/><path d="M43 9c-4-4 3-6-1-10M51 10c-4-4 3-6-1-10"/></svg></div><div class="hist-main"><h3>蒸汽机 <span class="era">机械化</span></h3><div class="hist-row"><div class="hist-label">价值机制</div><div class="hist-text">替代人畜力，提升连续生产与运输能力</div></div><div class="hist-row"><div class="hist-label">覆盖成本</div><div class="hist-text">设备、燃料、厂房与流程改造</div></div></div><div class="threshold">关键行业率先跨过阈值 → 机械化扩散</div></article>
+<article class="history-card"><div class="hist-icon"><svg viewBox="0 0 64 64"><path d="M37 4L16 35h16l-5 25 22-34H33zM10 54h10M44 54h10"/></svg></div><div class="hist-main"><h3>电力 <span class="era">电气化</span></h3><div class="hist-row"><div class="hist-label">价值机制</div><div class="hist-text">标准化供能，重构生产布局与设备效率</div></div><div class="hist-row"><div class="hist-label">覆盖成本</div><div class="hist-text">电网、用电设备与生产组织改造</div></div></div><div class="threshold">系统价值覆盖基础设施投入 → 电气化规模化</div></article>
+<article class="history-card"><div class="hist-icon"><svg viewBox="0 0 64 64"><circle cx="12" cy="32" r="6"/><circle cx="32" cy="13" r="6"/><circle cx="52" cy="32" r="6"/><circle cx="32" cy="51" r="6"/><path d="M17 28l10-10M37 17l10 10M47 37L37 47M27 47L17 37M18 32h28M32 19v26"/></svg></div><div class="hist-main"><h3>互联网 <span class="era">网络化</span></h3><div class="hist-row"><div class="hist-label">价值机制</div><div class="hist-text">降低连接和协同成本，创造新商业模式</div></div><div class="hist-row"><div class="hist-label">覆盖成本</div><div class="hist-text">网络、信息系统与业务流程重构</div></div></div><div class="threshold">连接价值超过转型成本 → 网络效应形成</div></article>
+</div>
+<div class="common">共同机制：<strong>关键场景跨过 ROI 阈值</strong> → 从试点走向规模复制 → 形成产业正循环</div>
+</section>
+
+<footer class="bottom"><div class="verdict">ROI 不是一次性验收指标，而是<em>产业正循环的起点</em>：价值覆盖成本 → 收益兑现 → 再投入 → 规模复制。</div><div class="boundary"><b>适用边界：</b>按具体场景和完整生命周期测算，纳入风险治理、人员爬坡及流程重构；历史案例用于说明共同机制。</div></footer>
+</div></body></html>
